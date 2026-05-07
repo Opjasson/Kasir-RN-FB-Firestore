@@ -58,16 +58,19 @@ const Login: React.FC<props> = ({ navigation }) => {
 
     const handleLogin = async () => {
         if (email && password) {
-            const response = await fetch("http://10.70.252.12:5000/login", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
+            const response = await fetch(
+                "http://ip-address-legacy:5000/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password,
+                    }),
                 },
-                body: JSON.stringify({
-                    email: email,
-                    password: password,
-                }),
-            });
+            );
             const json = await response.json();
 
             if (JSON.stringify(response.status) === "401") {
@@ -76,7 +79,10 @@ const Login: React.FC<props> = ({ navigation }) => {
                 // console.log(json.response.id);
 
                 await AsyncStorage.setItem("userId", String(json.response.id));
-                await AsyncStorage.setItem("userRole", String(json.response.role));
+                await AsyncStorage.setItem(
+                    "userRole",
+                    String(json.response.role),
+                );
                 alert("Login sukses");
                 navigation.navigate("kasir", { data: json.response });
             }

@@ -27,7 +27,7 @@ const Ubahbarang: React.FC<props> = ({ navigation, route }) => {
     // function mengubah barang
     const updateBarang = async () => {
         try {
-            await fetch(`http://10.70.252.12:5000/barang/${index}`, {
+            await fetch(`http://ip-address-legacy:5000/barang/${index}`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",

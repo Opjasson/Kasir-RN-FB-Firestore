@@ -84,7 +84,7 @@ const Kasir: React.FC<props> = ({ navigation, route }) => {
     // end handle tombol kembali
 
     const getDataBarang = async () => {
-        const response = await fetch("http://10.70.252.12:5000/barang");
+        const response = await fetch("http://ip-address-legacy:5000/barang");
         const barang = await response.json();
         setData(barang);
     };
@@ -164,9 +164,12 @@ const Kasir: React.FC<props> = ({ navigation, route }) => {
     });
 
     const prosesCart = async () => {
-        const response = await fetch("http://10.70.252.12:5000/transaksi", {
-            method: "POST",
-        });
+        const response = await fetch(
+            "http://ip-address-legacy:5000/transaksi",
+            {
+                method: "POST",
+            },
+        );
         const transaksi = await response.json();
 
         navigation.navigate("proses-transaksi", {

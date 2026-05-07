@@ -73,7 +73,9 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
 
     const getHistorys = async () => {
         try {
-            const response = await fetch("http://10.70.252.12:5000/transaksi");
+            const response = await fetch(
+                "http://ip-address-legacy:5000/transaksi",
+            );
             const history = (await response.json()) as {
                 response: {
                     carts: {
@@ -88,8 +90,8 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
                 }[];
             };
             const dataArray = history.response;
-            console.log("test",dataArray);
-            
+            console.log("test", dataArray);
+
             setHistoryTransaksi(dataArray);
         } catch (error) {
             console.log(error);
@@ -98,7 +100,9 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
 
     const getDataBarang = async () => {
         try {
-            const response = await fetch("http://10.70.252.12:5000/barang");
+            const response = await fetch(
+                "http://ip-address-legacy:5000/barang",
+            );
             const barang = await response.json();
             setBarang(barang);
         } catch (error) {
@@ -272,7 +276,7 @@ const styles = StyleSheet.create({
     barisInfo: {
         flexDirection: "row",
         justifyContent: "space-between",
-        marginTop: 10
+        marginTop: 10,
     },
     barisInfo2: {
         alignItems: "flex-end",

@@ -56,7 +56,7 @@ const DetailAbsenAdmin: React.FC<props> = ({ navigation, route }) => {
     const getUser = async () => {
         try {
             const response = await fetch(
-                `http://10.70.252.12:5000/user/${sendData}`,
+                `http://ip-address-legacy:5000/user/${sendData}`,
             );
             const data = await response.json();
             console.log(data);
@@ -80,7 +80,7 @@ const DetailAbsenAdmin: React.FC<props> = ({ navigation, route }) => {
     // const getAbsensUser = async () => {
     //     try {
     //         const response = await fetch(
-    //             `http://10.70.252.12:5000/absen/${sendData}`,
+    //             `http://ip-address-legacy:5000/absen/${sendData}`,
     //         );
     //         const json = await response.json();
     //         setDataAbsen(json);

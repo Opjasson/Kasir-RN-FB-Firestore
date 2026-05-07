@@ -21,7 +21,7 @@ const TambahBarang: React.FC<props> = ({ navigation }) => {
 
     const handleSave = async () => {
         try {
-            await fetch("http://10.70.252.12:5000/barang", {
+            await fetch("http://ip-address-legacy:5000/barang", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

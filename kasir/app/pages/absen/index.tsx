@@ -67,7 +67,7 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
 
     const getAkunLoggin = async () => {
         const userId = await AsyncStorage.getItem("userId");
-        const response = await fetch(`http://10.70.252.12:5000/user/${userId}`);
+        const response = await fetch(`http://:5000/user/${userId}`);
         const user = await response.json();
         console.log("login", user);
         if (user != null) {
@@ -86,7 +86,7 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
 
         try {
             const response = await fetch(
-                `http://10.70.252.12:5000/absen/${userId}`,
+                `http://ip-address-legacy:5000/absen/${userId}`,
             );
             const json = await response.json();
             setDataAbsen(json);
@@ -98,17 +98,20 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
     const createAbsen = async () => {
         const userId = await AsyncStorage.getItem("userId");
         try {
-            const response = await fetch("http://10.70.252.12:5000/absen", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
+            const response = await fetch(
+                "http://ip-address-legacy:5000/absen",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        jam_masuk: `${jam}:${menit}:${detik}`,
+                        tanggal: tgl.toISOString(),
+                        userId: userId,
+                    }),
                 },
-                body: JSON.stringify({
-                    jam_masuk: `${jam}:${menit}:${detik}`,
-                    tanggal: tgl.toISOString(),
-                    userId: userId,
-                }),
-            });
+            );
             const json = await response.json();
             await AsyncStorage.setItem("absenId", String(json.data.id));
             // setIdAbsen(response.data.data.id);
@@ -124,7 +127,7 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
     const createPulang = async () => {
         const absenId = await AsyncStorage.getItem("absenId");
         try {
-            await fetch(`http://10.70.252.12:5000/absen/${absenId}`, {
+            await fetch(`http://ip-address-legacy:5000/absen/${absenId}`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",

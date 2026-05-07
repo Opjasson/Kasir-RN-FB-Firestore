@@ -21,7 +21,7 @@ const CekEmail: React.FC<props> = ({ navigation }) => {
     const handleCek = async () => {
         if (email) {
             const response = await fetch(
-                "http://10.70.252.12:5000/forgotPass",
+                "http://ip-address-legacy:5000/forgotPass",
                 {
                     method: "POST",
                     headers: {

@@ -26,7 +26,7 @@ const UbahAkun: React.FC<props> = ({ navigation, route }) => {
     const handleRegister = async () => {
         if (password && confPassword) {
             const response = await fetch(
-                `http://10.70.252.12:5000/user/${user.id}`,
+                `http://ip-address-legacy:5000/user/${user.id}`,
                 {
                     method: "PATCH",
                     headers: {

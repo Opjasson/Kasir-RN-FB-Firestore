@@ -22,7 +22,7 @@ const Register: React.FC<props> = ({ navigation }) => {
 
     const handleRegister = async () => {
         if (email && password && confPassword) {
-            const response = await fetch("http://10.70.252.12:5000/user", {
+            const response = await fetch("http://ip-address-legacy:5000/user", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -31,7 +31,7 @@ const Register: React.FC<props> = ({ navigation }) => {
                     email: email,
                     password: password,
                     confPassword: confPassword,
-                    role: "kasir"
+                    role: "kasir",
                 }),
             });
 
