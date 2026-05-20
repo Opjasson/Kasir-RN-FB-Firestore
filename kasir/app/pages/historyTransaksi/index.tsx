@@ -4,6 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationProp } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
 import {
+    Image,
     ScrollView,
     StyleSheet,
     Text,
@@ -30,6 +31,7 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
             uuid: string;
             totalHarga: number;
             createdAt: string;
+            buktiBayarUrl?: string | null;
         }[]
     >([]);
 
@@ -87,6 +89,7 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
                     uuid: string;
                     totalHarga: number;
                     createdAt: string;
+                    buktiBayarUrl?: string | null;
                 }[];
             };
             const dataArray = history.response;
@@ -150,6 +153,13 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
                         </Text>
                         <View style={styles.barisInfo}>
                             <Text>Rp.{item.totalHarga}</Text>
+{/* 
+                            {item.buktiBayarUrl ? (
+                                <Image
+                                    source={{ uri: item.buktiBayarUrl }}
+                                    style={styles.buktiBayarImage}
+                                />
+                            ) : null} */}
 
                             <View style={styles.barisInfo2}>
                                 <Text
@@ -276,7 +286,14 @@ const styles = StyleSheet.create({
     barisInfo: {
         flexDirection: "row",
         justifyContent: "space-between",
+        alignItems: "center",
         marginTop: 10,
+    },
+    buktiBayarImage: {
+        width: 56,
+        height: 56,
+        borderRadius: 6,
+        backgroundColor: "#eee",
     },
     barisInfo2: {
         alignItems: "flex-end",

@@ -1,6 +1,9 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
+import * as ImagePicker from "expo-image-picker";
 import React, { useEffect, useState } from "react";
 import {
+    Image,
     StyleSheet,
     Text,
     TextInput,
@@ -36,8 +39,73 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
     const totalHarga = route.params?.totalHarga;
     const transaksiId = route.params?.transaksiData;
     const [namaPelanggan, setNamaPelanggan] = useState<string>();
+    const [buktiBayar, setBuktiBayar] = useState<string>();
+    const [buktiBayarUrl, setBuktiBayarUrl] = useState<string>();
+    const [isUploadingBukti, setIsUploadingBukti] = useState(false);
 
-    console.log("ini data transaksi", cart);
+    const uploadBuktiBayarToCloudinary = async (imageUri: string) => {
+        const formData = new FormData();
+        const fileName = imageUri.split("/").pop() ?? "bukti-transfer.jpg";
+        const fileType = fileName.split(".").pop() ?? "jpg";
+
+        formData.append("file", {
+            uri: imageUri,
+            name: fileName,
+            type: `image/${fileType}`,
+        } as any);
+
+        formData.append("upload_preset", "Cloudinary_my_first_time");
+        formData.append("cloud_name", "dmqwrh8nv");
+
+        try {
+            setIsUploadingBukti(true);
+            const response = await fetch(
+                "https://api.cloudinary.com/v1_1/dmqwrh8nv/image/upload",
+                {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        "Content-Type": "multipart/form-data",
+                    },
+                },
+            );
+            const json = await response.json();
+
+            if (!response.ok || !json.secure_url) {
+                alert("Upload bukti transfer gagal.");
+                return;
+            }
+
+            setBuktiBayarUrl(json.secure_url);
+        } catch (error) {
+            console.log(error);
+            alert("Terjadi error saat upload bukti transfer.");
+        } finally {
+            setIsUploadingBukti(false);
+        }
+    };
+
+    const pickBuktiBayar = async () => {
+        const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+        if (!permission.granted) {
+            alert("Izin akses galeri diperlukan untuk memilih bukti bayar.");
+            return;
+        }
+
+        const result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            quality: 1,
+        });
+
+        if (!result.canceled) {
+            const imageUri = result.assets[0].uri;
+            setBuktiBayar(imageUri);
+            setBuktiBayarUrl(undefined);
+            await uploadBuktiBayarToCloudinary(imageUri);
+        }
+    };
 
     const getDataBarang = async () => {
         try {
@@ -56,6 +124,16 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
     }, []);
 
     const createTransaksi = async () => {
+        if (isUploadingBukti) {
+            alert("Tunggu sampai upload bukti bayar selesai.");
+            return;
+        }
+
+        if (buktiBayar && !buktiBayarUrl) {
+            alert("Bukti bayar belum berhasil diupload.");
+            return;
+        }
+
         await fetch(`http://ip-address-legacy:5000/transaksi/${transaksiId}`, {
             method: "PATCH",
             headers: {
@@ -65,27 +143,36 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                 bayarPelanggan: bayar,
                 totalHarga: totalHarga,
                 namaPelanggan: namaPelanggan,
+                buktiBayarUrl: buktiBayarUrl ?? null,
             }),
         });
-        cart.forEach(async (item: any) => {
-            await fetch("http://ip-address-legacy:5000/cart", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    qty: item.qty,
-                    transaksiId: transaksiId,
-                    barangId: item.id,
+
+        await Promise.all(
+            cart.map((item: any) =>
+                fetch("http://ip-address-legacy:5000/cart", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        qty: item.qty,
+                        transaksiId: transaksiId,
+                        barangId: item.id,
+                    }),
                 }),
-            });
-        });
+            ),
+        );
 
-        cart.forEach(async (item: any) => {
-            const foundBarang = barang.find((e) => e.id === item.id);
+        await Promise.all(
+            cart.map((item: any) => {
+                const foundBarang = barang.find((e) => e.id === item.id);
 
-            if (foundBarang) {
-                await fetch(`http://ip-address-legacy:5000/barang/${item.id}`, {
+                if (!foundBarang) {
+                    alert("barang tidak ditemukan");
+                    return Promise.resolve();
+                }
+
+                return fetch(`http://ip-address-legacy:5000/barang/${item.id}`, {
                     method: "PATCH",
                     headers: {
                         "Content-Type": "application/json",
@@ -94,10 +181,8 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                         stok: foundBarang.stok - item.qty,
                     }),
                 });
-            } else {
-                alert("barang tidak ditemukan");
-            }
-        });
+            }),
+        );
         navigation.navigate("history-transaksi");
     };
 
@@ -134,6 +219,29 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                     keyboardType="numeric"
                     placeholder="Bayar"
                 />
+
+                <Text style={styles.textLabel}>Bukti Transfer</Text>
+                {buktiBayar ? (
+                    <Image
+                        source={{ uri: buktiBayar }}
+                        style={styles.buktiImage}
+                    />
+                ) : null}
+
+                <TouchableOpacity
+                    style={styles.uploadButton}
+                    onPress={pickBuktiBayar}
+                    disabled={isUploadingBukti}
+                >
+                    <Ionicons name="camera-outline" size={24} color="black" />
+                    <Text style={styles.uploadButtonText}>
+                        {isUploadingBukti
+                            ? "Mengupload..."
+                            : buktiBayarUrl
+                              ? "Ganti Bukti Transfer"
+                              : "Pilih Bukti Transfer"}
+                    </Text>
+                </TouchableOpacity>
                 <Text>Kembali : Rp.{bayar ? bayar - totalHarga : 0}</Text>
             </View>
 
@@ -148,6 +256,33 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
 };
 
 const styles = StyleSheet.create({
+    textLabel: {
+        fontWeight: "600",
+        marginBottom: 5,
+    },
+    uploadButtonText: {
+        color: "black",
+        fontWeight: "500",
+    },
+    buktiImage: {
+        width: "100%",
+        height: 180,
+        borderRadius: 10,
+        marginTop: 6,
+        marginBottom: 10,
+    },
+    uploadButton: {
+        backgroundColor: "#fff",
+        width: "100%",
+        padding: 10,
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: 9,
+        borderWidth: 1,
+        borderColor: "gray",
+        flexDirection: "row",
+        gap: 8,
+    },
     containerBarang: {
         flexDirection: "row",
         justifyContent: "space-between",

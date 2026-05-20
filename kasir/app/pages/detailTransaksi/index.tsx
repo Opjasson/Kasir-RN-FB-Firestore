@@ -5,7 +5,7 @@ import * as FileSystem from "expo-file-system";
 import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 interface props {
     route: RouteProp<any, any>;
@@ -28,6 +28,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
     const [createdAt, setCreatedAt] = useState<string>();
     const [pelanggan, setPelanggan] = useState<string>();
     const [bayar, setBayar] = useState<number>();
+    const [imgUrl, setImgUrl] = useState<string>();
 
     const routeUuid = route.params?.uuid;
 
@@ -42,6 +43,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
         setPelanggan(dataJson.namaPelanggan);
         setBayar(dataJson.bayarPelanggan);
         setCreatedAt(dataJson.createdAt);
+        setImgUrl(dataJson.buktiBayarUrl);
         setId(dataJson.id);
     };
 
@@ -143,7 +145,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
               <div class="row bold"><span>Total</span><span>Rp ${totalHarga?.toLocaleString()}</span></div>
               <div class="row"><span>Bayar (Cash)</span><span>Rp ${bayar?.toLocaleString()}</span></div>
               <div class="row"><span>Kembali</span><span>Rp ${
-                  bayar! - totalHarga!
+                bayar != 0 ?  bayar! - totalHarga! : "TRANSFER"
               }</span></div>
         
               <div class="center"><p>Terima kasih telah berbelanja</p></div>
@@ -220,6 +222,13 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
                 <Text style={styles.containerCart}>
                     Total harga : {totalHarga}
                 </Text>
+
+                {imgUrl ? (
+                    <Image
+                        source={{ uri: imgUrl }}
+                        style={styles.buktiBayarImage}
+                    />
+                ) : null}
             </View>
 
             <View style={{ alignItems: "center" }}>
@@ -244,6 +253,13 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
     );
 };
 const styles = StyleSheet.create({
+    buktiBayarImage: {
+        width: 200,
+        height: 200,
+        marginTop: 10,
+        borderRadius: 6,
+        backgroundColor: "#eee",
+    },
     buttonDate: {
         borderWidth: 1,
         width: 130,
