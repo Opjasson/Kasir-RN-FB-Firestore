@@ -28,6 +28,8 @@ interface RootStackParamList {
 }
 
 const ManageBarang: React.FC<props> = ({ navigation }) => {
+    const [userRole, setUserRole] = useState("");
+    const [email, setEmail] = useState("");
     const [find, setFind] = useState<string>();
     const [open, setOpen] = useState(false);
     const [data, setData] = useState<
@@ -59,6 +61,19 @@ const ManageBarang: React.FC<props> = ({ navigation }) => {
     };
 
     const pindahHalaman = useNavigation<NavigationProp<RootStackParamList>>();
+
+    const getAkunLoggin = async () => {
+        const userId = await AsyncStorage.getItem("userId");
+        const response = await fetch(
+            `http://ip-address-legacy:5000/user/${userId}`,
+        );
+        const user = await response.json();
+        console.log("login", user);
+        if (user != null) {
+            setUserRole(user.role);
+            setEmail(user.email);
+        }
+    };
 
     const handleDelete = async (id: number) => {
         try {
@@ -94,6 +109,10 @@ const ManageBarang: React.FC<props> = ({ navigation }) => {
         );
     };
 
+    useEffect(() => {
+        getAkunLoggin();
+    }, []);
+
     const filterData = data.filter((item) => {
         if (find) {
             const words = find?.split(" ");
@@ -119,6 +138,7 @@ const ManageBarang: React.FC<props> = ({ navigation }) => {
                 onPress4={() => handleLogout()}
                 onPress5={() => navigation.navigate("laporan")}
                 onPress6={() => navigation.navigate("absen")}
+                status={userRole !== "kasir"}
             />
         );
     };

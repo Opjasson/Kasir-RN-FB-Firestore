@@ -67,7 +67,7 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
 
     const getAkunLoggin = async () => {
         const userId = await AsyncStorage.getItem("userId");
-        const response = await fetch(`http://:5000/user/${userId}`);
+        const response = await fetch(`http://ip-address-legacy:5000/user/${userId}`);
         const user = await response.json();
         console.log("login", user);
         if (user != null) {
@@ -177,6 +177,7 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
                 onPress4={() => handleLogout()}
                 onPress5={() => navigation.navigate("laporan")}
                 onPress6={() => navigation.navigate("absen")}
+                status={userRole !== "kasir"}
             />
         );
     };

@@ -32,7 +32,7 @@ const Register: React.FC<props> = ({ navigation }) => {
                         email: email.trim(),
                         password: password,
                         confPassword: confPassword,
-                        role: "kasir",
+                        role: "user",
                     }),
                 });
                 const json = await response.json();

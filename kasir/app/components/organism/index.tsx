@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "react-native-safe-area-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 interface props {
     onPress1: () => void;
@@ -12,6 +13,7 @@ interface props {
     onPress5: () => void;
     onPress6: () => void;
     toggleOpen: () => void;
+    status?: boolean;
 }
 
 const DrawerContent: React.FC<props> = ({
@@ -23,6 +25,18 @@ const DrawerContent: React.FC<props> = ({
     onPress5,
     onPress6,
 }) => {
+    const [userRole, setUserRole] = React.useState("");
+    const isKasir = userRole === "kasir";
+
+    React.useEffect(() => {
+        const getUserRole = async () => {
+            const role = await AsyncStorage.getItem("userRole");
+            setUserRole(role ?? "");
+        };
+
+        getUserRole();
+    }, []);
+
     return (
         <SafeAreaView style={styles.animatedBox}>
             <View style={styles.sidebarHead}>
@@ -35,7 +49,10 @@ const DrawerContent: React.FC<props> = ({
                     <Text style={styles.sidebarMenu}>Transaksi Baru</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity onPress={onPress2}>
+                <TouchableOpacity
+                    onPress={onPress2}
+                    style={{ display: isKasir ? "flex" : "none" }}
+                >
                     <Text style={styles.sidebarMenu}>Manage Menu</Text>
                 </TouchableOpacity>
 
@@ -43,26 +60,34 @@ const DrawerContent: React.FC<props> = ({
                     <Text style={styles.sidebarMenu}>History transaksi</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity onPress={onPress5}>
+                <TouchableOpacity
+                    onPress={onPress5}
+                    style={{ display: isKasir ? "flex" : "none" }}
+                >
                     <Text style={styles.sidebarMenu}>Laporan</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity onPress={onPress6}>
+                <TouchableOpacity
+                    onPress={onPress6}
+                    style={{ display: isKasir ? "flex" : "none" }}
+                >
                     <Text style={styles.sidebarMenu}>Absen</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                     activeOpacity={0.5}
                     style={styles.tutupSidebar}
-                    onPress={onPress4}>
+                    onPress={onPress4}
+                >
                     <Text
                         style={{
                             fontSize: 18,
                             fontWeight: "bold",
                             color: "red",
                             backgroundColor: "#FDFFB8",
-                            padding : 10
-                        }}>
+                            padding: 10,
+                        }}
+                    >
                         Logout
                     </Text>
                 </TouchableOpacity>
@@ -70,7 +95,8 @@ const DrawerContent: React.FC<props> = ({
                 <TouchableOpacity
                     activeOpacity={0.5}
                     style={styles.tutupSidebar}
-                    onPress={toggleOpen}>
+                    onPress={toggleOpen}
+                >
                     <Ionicons
                         name="arrow-back-circle-outline"
                         size={30}
