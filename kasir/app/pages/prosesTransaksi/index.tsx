@@ -38,6 +38,8 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
     const cart: cartType[] = route.params?.cart;
     const totalHarga = route.params?.totalHarga;
     const transaksiId = route.params?.transaksiData;
+    const userId = route.params?.userId;
+    const userEmail = route.params?.userEmail;
     const [namaPelanggan, setNamaPelanggan] = useState<string>();
     const [buktiBayar, setBuktiBayar] = useState<string>();
     const [buktiBayarUrl, setBuktiBayarUrl] = useState<string>();
@@ -144,6 +146,8 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                 totalHarga: totalHarga,
                 namaPelanggan: namaPelanggan,
                 buktiBayarUrl: buktiBayarUrl ?? null,
+                userId: userId,
+                userEmail: userEmail,
             }),
         });
 

@@ -469,6 +469,8 @@ const handleTransaksi = async (
             totalHarga: 0,
             bayarPelanggan: 0,
             buktiBayarUrl: null,
+            userId: body.userId ? Number(body.userId) : null,
+            userEmail: body.userEmail ?? null,
         });
         return new FirestoreResponse({ response });
     }
@@ -481,6 +483,8 @@ const handleTransaksi = async (
                 bayarPelanggan: body.bayarPelanggan,
                 namaPelanggan: body.namaPelanggan,
                 buktiBayarUrl: body.buktiBayarUrl,
+                userId: body.userId ? Number(body.userId) : undefined,
+                userEmail: body.userEmail,
                 updatedAt: Timestamp.now(),
             }),
         );

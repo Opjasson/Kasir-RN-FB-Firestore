@@ -32,6 +32,7 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
             totalHarga: number;
             createdAt: string;
             buktiBayarUrl?: string | null;
+            userEmail?: string | null;
         }[]
     >([]);
 
@@ -90,10 +91,20 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
                     totalHarga: number;
                     createdAt: string;
                     buktiBayarUrl?: string | null;
+                    userEmail?: string | null;
                 }[];
             };
-            const dataArray = history.response;
-            console.log("test", dataArray);
+            const userId = await AsyncStorage.getItem("userId");
+            const userResponse = await fetch(
+                `http://ip-address-legacy:5000/user/${userId}`,
+            );
+            const user = await userResponse.json();
+            const userEmail = String(user?.email ?? "").toLowerCase();
+            const dataArray = history.response.filter(
+                (transaksi) =>
+                    String(transaksi.userEmail ?? "").toLowerCase() ===
+                    userEmail,
+            );
 
             setHistoryTransaksi(dataArray);
         } catch (error) {
@@ -153,13 +164,6 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
                         </Text>
                         <View style={styles.barisInfo}>
                             <Text>Rp.{item.totalHarga}</Text>
-{/* 
-                            {item.buktiBayarUrl ? (
-                                <Image
-                                    source={{ uri: item.buktiBayarUrl }}
-                                    style={styles.buktiBayarImage}
-                                />
-                            ) : null} */}
 
                             <View style={styles.barisInfo2}>
                                 <Text

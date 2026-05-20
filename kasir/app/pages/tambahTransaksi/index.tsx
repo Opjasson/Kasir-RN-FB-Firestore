@@ -164,10 +164,22 @@ const Kasir: React.FC<props> = ({ navigation, route }) => {
     });
 
     const prosesCart = async () => {
+        const userId = await AsyncStorage.getItem("userId");
+        const userResponse = await fetch(
+            `http://ip-address-legacy:5000/user/${userId}`,
+        );
+        const user = await userResponse.json();
         const response = await fetch(
             "http://ip-address-legacy:5000/transaksi",
             {
                 method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    userId: userId,
+                    userEmail: user?.email,
+                }),
             },
         );
         const transaksi = await response.json();
@@ -176,6 +188,8 @@ const Kasir: React.FC<props> = ({ navigation, route }) => {
             cart: cart,
             totalHarga: totalHarga,
             transaksiData: transaksi.response.id,
+            userId: userId,
+            userEmail: user?.email,
         });
     };
 
