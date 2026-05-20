@@ -1,3 +1,10 @@
+import { deleteApp, initializeApp } from "firebase/app";
+import {
+    createUserWithEmailAndPassword,
+    deleteUser,
+    signInWithEmailAndPassword,
+    signOut,
+} from "firebase/auth";
 import {
     Timestamp,
     collection,
@@ -12,9 +19,9 @@ import {
     updateDoc,
     where,
 } from "firebase/firestore";
-import { db } from "./firebaseConfig";
+import { auth, db, firebaseConfig, initializeFirebaseAuth } from "./firebaseConfig";
 
-const LEGACY_API_HOST = "PORT_DB";
+const LEGACY_API_HOST = "ip-address-legacy:5000";
 
 type JsonValue = Record<string, any> | any[] | string | number | boolean | null;
 
@@ -103,6 +110,53 @@ const createByCounter = async (collectionName: string, data: Record<string, any>
     return withIsoDates(payload);
 };
 
+const findUserByField = async (field: "email" | "uid", value: string) => {
+    const snapshots = await getDocs(query(collection(db, "users"), where(field, "==", value)));
+    return snapshots.empty ? null : withIsoDates(snapshots.docs[0].data());
+};
+
+const firebaseAuthMessage = (error: any) => {
+    switch (error?.code) {
+        case "auth/email-already-in-use":
+            return "Email sudah terpakai!";
+        case "auth/invalid-email":
+            return "Format email tidak valid";
+        case "auth/weak-password":
+            return "Password minimal 6 karakter";
+        case "auth/user-not-found":
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+            return "Email atau password salah";
+        default:
+            return error?.message ?? "Terjadi kesalahan autentikasi";
+    }
+};
+
+const createAuthUser = async (email: string, password: string) => {
+    if (!auth.currentUser) {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        return credential.user;
+    }
+
+    const secondaryApp = initializeApp(
+        firebaseConfig,
+        `register-${Date.now()}-${Math.random()}`,
+    );
+    const secondaryAuth = initializeFirebaseAuth(secondaryApp);
+
+    try {
+        const credential = await createUserWithEmailAndPassword(
+            secondaryAuth,
+            email,
+            password,
+        );
+        return credential.user;
+    } finally {
+        await signOut(secondaryAuth).catch(() => undefined);
+        await deleteApp(secondaryApp).catch(() => undefined);
+    }
+};
+
 const getCarts = async (transaksiId?: number) => {
     const baseRef = collection(db, "cart");
     const snapshots = await getDocs(
@@ -174,17 +228,25 @@ const handleUser = async (parts: string[], method: string, init?: RequestInit) =
     }
 
     if (method === "POST") {
-        const exists = await getDocs(query(collection(db, "users"), where("email", "==", body.email)));
-        if (!exists.empty) return new FirestoreResponse({ msg: "Email sudah terpakai!" }, 400);
         if (body.password !== body.confPassword) {
             return new FirestoreResponse({ msg: "Password dan Confirm Password tidak cocok" }, 400);
         }
-        await createByCounter("users", {
-            email: body.email,
-            password: body.password,
-            role: body.role,
-        });
-        return new FirestoreResponse({ msg: "Register berhasil" }, 201);
+        const exists = await findUserByField("email", body.email);
+        if (exists) return new FirestoreResponse({ msg: "Email sudah terpakai!" }, 400);
+
+        let authUser;
+        try {
+            authUser = await createAuthUser(body.email, body.password);
+            await createByCounter("users", {
+                email: body.email,
+                role: body.role,
+                uid: authUser.uid,
+            });
+            return new FirestoreResponse({ msg: "Register berhasil" }, 201);
+        } catch (error) {
+            if (authUser) await deleteUser(authUser).catch(() => undefined);
+            return new FirestoreResponse({ msg: firebaseAuthMessage(error) }, 400);
+        }
     }
 
     if (method === "PATCH" && id) {
@@ -193,7 +255,6 @@ const handleUser = async (parts: string[], method: string, init?: RequestInit) =
         }
         await updateDoc(doc(db, "users", id), cleanData({
             email: body.email,
-            password: body.password,
             role: body.role,
             updatedAt: Timestamp.now(),
         }));
@@ -210,17 +271,26 @@ const handleUser = async (parts: string[], method: string, init?: RequestInit) =
 
 const handleAuth = async (path: string, init?: RequestInit) => {
     const body = getBody(init);
-    const snapshots = await getDocs(query(collection(db, "users"), where("email", "==", body.email)));
-    const user = snapshots.empty ? null : withIsoDates(snapshots.docs[0].data());
+    const user = await findUserByField("email", body.email);
 
     if (path === "forgotPass") {
         if (!user) return new FirestoreResponse({ message: "Email yang anda masukan salah" }, 401);
         return new FirestoreResponse(user);
     }
 
-    if (!user) return new FirestoreResponse({ message: "Email yang anda masukan salah" }, 401);
-    if (user.password !== body.password) return new FirestoreResponse({ message: "password salah" }, 401);
-    return new FirestoreResponse({ message: "Login succesfully", response: user }, 201);
+    try {
+        const credential = await signInWithEmailAndPassword(auth, body.email, body.password);
+        const profile = await findUserByField("uid", credential.user.uid);
+        const response = profile ?? user;
+
+        if (!response) {
+            return new FirestoreResponse({ message: "Data akun belum terdaftar di Firestore" }, 401);
+        }
+
+        return new FirestoreResponse({ message: "Login succesfully", response }, 201);
+    } catch (error) {
+        return new FirestoreResponse({ message: firebaseAuthMessage(error) }, 401);
+    }
 };
 
 const handleAbsen = async (parts: string[], method: string, init?: RequestInit) => {

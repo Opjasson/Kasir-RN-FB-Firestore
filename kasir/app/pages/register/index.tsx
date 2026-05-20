@@ -22,24 +22,31 @@ const Register: React.FC<props> = ({ navigation }) => {
 
     const handleRegister = async () => {
         if (email && password && confPassword) {
-            const response = await fetch("http://ip-address-legacy:5000/user", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    email: email,
-                    password: password,
-                    confPassword: confPassword,
-                    role: "kasir",
-                }),
-            });
+            try {
+                const response = await fetch("http://ip-address-legacy:5000/user", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        email: email.trim(),
+                        password: password,
+                        confPassword: confPassword,
+                        role: "kasir",
+                    }),
+                });
+                const json = await response.json();
 
-            if (JSON.stringify(response.status) === "400") {
-                setError("Password dan confirm password salah!");
-            } else {
+                if (!response.ok) {
+                    setError(String(json?.msg ?? "Gagal membuat akun"));
+                    return;
+                }
+
+                setError(undefined);
                 alert("Berhasil membuat akun");
                 navigation.navigate("login");
+            } catch (error: any) {
+                setError(error?.message ?? "Gagal membuat akun");
             }
         } else {
             setError("Isi semua formulir!");
