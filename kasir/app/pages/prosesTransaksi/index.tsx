@@ -42,8 +42,12 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
     const userEmail = route.params?.userEmail;
     const username = route.params?.username;
     const userRole = route.params?.userRole;
+    const isKasir = userRole === "kasir";
     const [namaPelanggan, setNamaPelanggan] = useState<string>(
         userRole === "user" ? String(username ?? "") : "",
+    );
+    const [namaKasir, setNamaKasir] = useState<string>(
+        isKasir ? String(username ?? "") : "",
     );
     const [buktiBayar, setBuktiBayar] = useState<string>();
     const [buktiBayarUrl, setBuktiBayarUrl] = useState<string>();
@@ -150,6 +154,7 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                 bayarPelanggan: bayar,
                 totalHarga: totalHarga,
                 namaPelanggan: namaPelanggan,
+                namaKasir: isKasir ? namaKasir : null,
                 buktiBayarUrl: buktiBayarUrl ?? null,
                 userId: userId,
                 userEmail: userEmail,
@@ -219,8 +224,25 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                     value={namaPelanggan}
                     onChangeText={(text) => setNamaPelanggan(text)}
                     keyboardType="default"
-                    placeholder="Nama"
+                    placeholder="Nama Pelanggan"
                 />
+
+                {isKasir ? (
+                    <View>
+                        <Text>Nama Kasir :</Text>
+                        <TextInput
+                            style={{
+                                borderWidth: 1,
+                                marginBottom: 5,
+                                borderRadius: 5,
+                            }}
+                            value={namaKasir}
+                            onChangeText={(text) => setNamaKasir(text)}
+                            keyboardType="default"
+                            placeholder="Nama Kasir"
+                        />
+                    </View>
+                ) : null}
                 <Text>Bayar :</Text>
                 <TextInput
                     style={{

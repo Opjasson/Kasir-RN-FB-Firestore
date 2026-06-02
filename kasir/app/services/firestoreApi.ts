@@ -468,6 +468,7 @@ const handleTransaksi = async (
         const response = await createByCounter("transaksi", {
             uuid: makeUuid(),
             namaPelanggan: null,
+            namaKasir: null,
             totalHarga: 0,
             bayarPelanggan: 0,
             buktiBayarUrl: null,
@@ -484,6 +485,7 @@ const handleTransaksi = async (
                 totalHarga: body.totalHarga,
                 bayarPelanggan: body.bayarPelanggan,
                 namaPelanggan: body.namaPelanggan,
+                namaKasir: body.namaKasir,
                 buktiBayarUrl: body.buktiBayarUrl,
                 userId: body.userId ? Number(body.userId) : undefined,
                 userEmail: body.userEmail,
