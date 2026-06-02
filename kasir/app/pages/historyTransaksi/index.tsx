@@ -5,7 +5,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationProp } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
 import {
-    Image,
     ScrollView,
     StyleSheet,
     Text,
@@ -100,11 +99,22 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
             );
             const user = await userResponse.json();
             const userEmail = String(user?.email ?? "").toLowerCase();
-            const dataArray = history.response.filter(
-                (transaksi) =>
-                    String(transaksi.userEmail ?? "").toLowerCase() ===
-                    userEmail,
-            );
+            const dataArray = history.response
+                .filter(
+                    (transaksi) =>
+                        String(transaksi.userEmail ?? "").toLowerCase() ===
+                        userEmail,
+                )
+                .sort((a, b) => {
+                    const dateA = new Date(a.createdAt).getTime();
+                    const dateB = new Date(b.createdAt).getTime();
+
+                    if (!isNaN(dateA) && !isNaN(dateB)) {
+                        return dateB - dateA;
+                    }
+
+                    return Number(b.id ?? 0) - Number(a.id ?? 0);
+                });
 
             setHistoryTransaksi(dataArray);
         } catch (error) {
