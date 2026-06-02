@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createKasirAbsenMasuk } from "@/app/services/attendance";
 import { NavigationProp, useFocusEffect } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
 import {
@@ -83,6 +84,7 @@ const Login: React.FC<props> = ({ navigation }) => {
                     "userRole",
                     String(json.response.role),
                 );
+                await createKasirAbsenMasuk(json.response);
                 alert("Login sukses");
                 navigation.navigate("kasir", { data: json.response });
             }

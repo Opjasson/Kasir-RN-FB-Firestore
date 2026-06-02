@@ -1,4 +1,5 @@
 import { DrawerContent } from "@/app/components";
+import { logoutUser } from "@/app/services/attendance";
 import Entypo from "@expo/vector-icons/Entypo";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
@@ -123,8 +124,7 @@ const ManageBarang: React.FC<props> = ({ navigation }) => {
     });
 
     const handleLogout = async () => {
-        await AsyncStorage.multiRemove(["userId", "absenId"]);
-        navigation.navigate("login");
+        await logoutUser(navigation);
     };
 
     // daftar menu sidebar

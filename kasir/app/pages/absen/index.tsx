@@ -1,4 +1,5 @@
 import { DrawerContent } from "@/app/components";
+import { logoutUser } from "@/app/services/attendance";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
@@ -162,8 +163,7 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
     };
 
     const handleLogout = async () => {
-        await AsyncStorage.multiRemove(["userId", "absenId"]);
-        navigation.navigate("login");
+        await logoutUser(navigation);
     };
 
     // daftar menu sidebar
@@ -219,7 +219,7 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
                     </Text>
 
                     {/* Button */}
-                    <View
+                    {/* <View
                         style={
                             dateLast != dateNow.toLocaleDateString()
                                 ? styles.buttonRow
@@ -241,7 +241,7 @@ const Absen: React.FC<props> = ({ navigation, route }) => {
                         >
                             <Text style={styles.btnText}>PULANG</Text>
                         </TouchableOpacity>
-                    </View>
+                    </View> */}
                 </View>
 
                 {/* Tabel Absensi */}

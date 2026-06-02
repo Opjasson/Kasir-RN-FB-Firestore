@@ -1,4 +1,5 @@
 import { DrawerContent } from "@/app/components";
+import { logoutUser } from "@/app/services/attendance";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationProp } from "@react-navigation/native";
@@ -54,8 +55,7 @@ const HistoryTransaksi: React.FC<props> = ({ navigation }) => {
     };
 
     const handleLogout = async () => {
-        await AsyncStorage.multiRemove(["userId", "absenId"]);
-        navigation.navigate("login");
+        await logoutUser(navigation);
     };
 
     // daftar menu sidebar

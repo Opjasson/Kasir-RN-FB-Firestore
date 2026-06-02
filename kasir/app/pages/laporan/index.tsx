@@ -1,9 +1,9 @@
 import { DrawerContent } from "@/app/components";
 import Button from "@/app/components/moleculs/Button";
+import { logoutUser } from "@/app/services/attendance";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { NavigationProp } from "@react-navigation/native";
 import * as FileSystem from "expo-file-system";
@@ -61,8 +61,7 @@ const Laporan: React.FC<props> = ({ navigation }) => {
     };
 
     const handleLogout = async () => {
-        await AsyncStorage.multiRemove(["userId", "absenId"]);
-        navigation.navigate("login");
+        await logoutUser(navigation);
     };
 
     // daftar menu sidebar

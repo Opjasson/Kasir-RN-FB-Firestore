@@ -25,6 +25,7 @@ import MenuDrawer from "react-native-side-drawer";
 
 import Feather from "@expo/vector-icons/Feather";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { logoutUser } from "@/app/services/attendance";
 import {
     SafeAreaView,
     useSafeAreaInsets,
@@ -204,8 +205,7 @@ const Kasir: React.FC<props> = ({ navigation, route }) => {
     // ---------------
 
     const handleLogout = async () => {
-        await AsyncStorage.multiRemove(["userId", "userRole", "absenId"]);
-        navigation.navigate("login");
+        await logoutUser(navigation);
     };
 
     // daftar menu sidebar
