@@ -88,7 +88,8 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
     };
 
     const pickBuktiBayar = async () => {
-        const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        const permission =
+            await ImagePicker.requestMediaLibraryPermissionsAsync();
 
         if (!permission.granted) {
             alert("Izin akses galeri diperlukan untuk memilih bukti bayar.");
@@ -176,15 +177,18 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                     return Promise.resolve();
                 }
 
-                return fetch(`http://ip-address-legacy:5000/barang/${item.id}`, {
-                    method: "PATCH",
-                    headers: {
-                        "Content-Type": "application/json",
+                return fetch(
+                    `http://ip-address-legacy:5000/barang/${item.id}`,
+                    {
+                        method: "PATCH",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            stok: foundBarang.stok - item.qty,
+                        }),
                     },
-                    body: JSON.stringify({
-                        stok: foundBarang.stok - item.qty,
-                    }),
-                });
+                );
             }),
         );
         navigation.navigate("history-transaksi");
@@ -223,6 +227,17 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                     keyboardType="numeric"
                     placeholder="Bayar"
                 />
+
+                <Text style={styles.textLabel}>Metode Pembayaran Transfer :</Text>
+                <Text style={{ backgroundColor: "#96e386" }}>
+                    DANA {"(+62 857-4117-7350) Ulin Sintia"}
+                </Text>
+                <Text style={{ backgroundColor: "#96e386" }}>
+                    GOPAY {"(+62 857-4117-7350) Ulin Sintia"}
+                </Text>
+                <Text style={{ backgroundColor: "#96e386" }}>
+                    Bank BNI {"(8877726111, Ibu Surti)"}
+                </Text>
 
                 <Text style={styles.textLabel}>Bukti Transfer</Text>
                 {buktiBayar ? (
