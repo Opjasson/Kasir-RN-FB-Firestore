@@ -27,6 +27,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
     const [totalHarga, setTotalHarga] = useState<number>();
     const [createdAt, setCreatedAt] = useState<string>();
     const [pelanggan, setPelanggan] = useState<string>();
+    const [alamatPelanggan, setAlamatPelanggan] = useState<string>();
     const [kasir, setKasir] = useState<string>();
     const [bayar, setBayar] = useState<number>();
     const [imgUrl, setImgUrl] = useState<string>();
@@ -42,6 +43,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
         setUuid(dataJson.uuid);
         setTotalHarga(dataJson.totalHarga);
         setPelanggan(dataJson.namaPelanggan);
+        setAlamatPelanggan(dataJson.alamatPelanggan);
         setKasir(dataJson.namaKasir);
         setBayar(dataJson.bayarPelanggan);
         setCreatedAt(dataJson.createdAt);
@@ -137,6 +139,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
         <div class="row"><span>${dateNow}</span></div>
         <div class="row"><span>Kasir: ${kasir}</span></div>
         <div class="row"><span>Pelanggan: ${pelanggan}</span></div>
+        <div class="row"><span>Alamat Pelanggan: ${alamatPelanggan}</span></div>
         <div>No.xxxx</div>
         <div class="line"></div>
         
@@ -148,7 +151,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
               <div class="row bold"><span>Total</span><span>Rp ${totalHarga?.toLocaleString()}</span></div>
               <div class="row"><span>Bayar (Cash)</span><span>Rp ${bayar?.toLocaleString()}</span></div>
               <div class="row"><span>Kembali</span><span>Rp ${
-                bayar != 0 ?  bayar! - totalHarga! : "TRANSFER"
+                  bayar != 0 ? bayar! - totalHarga! : "TRANSFER"
               }</span></div>
         
               <div class="center"><p>Terima kasih telah berbelanja</p></div>
@@ -207,7 +210,17 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
                 <Text>No id : {id}</Text>
                 <Text>{createdAt?.split("T")[0]}</Text>
                 <Text>Nama pelanggan : {pelanggan}</Text>
-                <Text style={{display: kasir != null ? "flex" : "none"}}>Nama kasir : {kasir}</Text>
+                <Text style={{ display: kasir != null ? "flex" : "none" }}>
+                    Nama kasir : {kasir}
+                </Text>
+                <Text
+                    style={{
+                        display: alamatPelanggan != null ? "flex" : "none",
+                        textAlign: "center",
+                    }}
+                >
+                    Alamat Pelanggan : {alamatPelanggan}
+                </Text>
 
                 {cart.map((item, index) => (
                     <View key={index} style={styles.containerCart}>
