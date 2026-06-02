@@ -40,7 +40,11 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
     const transaksiId = route.params?.transaksiData;
     const userId = route.params?.userId;
     const userEmail = route.params?.userEmail;
-    const [namaPelanggan, setNamaPelanggan] = useState<string>();
+    const username = route.params?.username;
+    const userRole = route.params?.userRole;
+    const [namaPelanggan, setNamaPelanggan] = useState<string>(
+        userRole === "user" ? String(username ?? "") : "",
+    );
     const [buktiBayar, setBuktiBayar] = useState<string>();
     const [buktiBayarUrl, setBuktiBayarUrl] = useState<string>();
     const [isUploadingBukti, setIsUploadingBukti] = useState(false);
@@ -212,6 +216,7 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                         marginBottom: 5,
                         borderRadius: 5,
                     }}
+                    value={namaPelanggan}
                     onChangeText={(text) => setNamaPelanggan(text)}
                     keyboardType="default"
                     placeholder="Nama"

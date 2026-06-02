@@ -293,6 +293,7 @@ const handleUser = async (
             authUser = await createAuthUser(body.email, body.password);
             await createByCounter("users", {
                 email: body.email,
+                username: body.username ?? null,
                 role: body.role,
                 uid: authUser.uid,
             });
@@ -317,6 +318,7 @@ const handleUser = async (
             doc(db, "users", id),
             cleanData({
                 email: body.email,
+                username: body.username,
                 role: body.role,
                 updatedAt: Timestamp.now(),
             }),

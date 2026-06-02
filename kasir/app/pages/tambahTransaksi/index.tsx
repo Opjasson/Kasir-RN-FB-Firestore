@@ -180,6 +180,8 @@ const Kasir: React.FC<props> = ({ navigation, route }) => {
                 body: JSON.stringify({
                     userId: userId,
                     userEmail: user?.email,
+                    username: user?.username,
+                    userRole: user?.role,
                 }),
             },
         );
@@ -191,6 +193,8 @@ const Kasir: React.FC<props> = ({ navigation, route }) => {
             transaksiData: transaksi.response.id,
             userId: userId,
             userEmail: user?.email,
+            username: user?.username,
+            userRole: user?.role,
         });
     };
 

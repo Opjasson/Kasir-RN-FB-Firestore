@@ -15,13 +15,17 @@ interface props {
 }
 
 const Register: React.FC<props> = ({ navigation }) => {
+    const [username, setUsername] = useState<string>();
     const [email, setEmail] = useState<string>();
     const [password, setPassword] = useState<string>();
     const [confPassword, setConfPassword] = useState<string>();
     const [error, setError] = useState<string>();
 
     const handleRegister = async () => {
-        if (email && password && confPassword) {
+        const trimmedUsername = username?.trim();
+        const trimmedEmail = email?.trim();
+
+        if (trimmedUsername && trimmedEmail && password && confPassword) {
             try {
                 const response = await fetch("http://ip-address-legacy:5000/user", {
                     method: "POST",
@@ -29,7 +33,8 @@ const Register: React.FC<props> = ({ navigation }) => {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        email: email.trim(),
+                        username: trimmedUsername,
+                        email: trimmedEmail,
                         password: password,
                         confPassword: confPassword,
                         role: "user",
@@ -66,6 +71,18 @@ const Register: React.FC<props> = ({ navigation }) => {
                     </Text>
                     <Text style={styles.garisHead}></Text>
                 </View>
+                <Text style={styles.textLabel}>Username</Text>
+                <TextInput
+                    style={{
+                        borderWidth: 1,
+                        marginBottom: 5,
+                        borderRadius: 5,
+                    }}
+                    keyboardType="default"
+                    placeholder="Masukan username anda"
+                    onChangeText={(text) => setUsername(text)}
+                />
+
                 <Text style={styles.textLabel}>Email</Text>
                 <TextInput
                     style={{
