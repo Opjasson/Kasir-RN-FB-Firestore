@@ -253,7 +253,7 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                 style={styles.tambahBarang}
                 onPress={() => createTransaksi()}
             >
-                <Text style={{ fontSize: 17, color: "white" }}>Tambah</Text>
+                <Text style={{ fontSize: 17, color: "white" }}>Bayar</Text>
             </TouchableOpacity>
         </SafeAreaView>
     );
