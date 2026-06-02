@@ -135,6 +135,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
         </div>
         <div class="line"></div>
         <div class="row"><span>${dateNow}</span></div>
+        <div class="row"><span>Kasir: ${kasir}</span></div>
         <div class="row"><span>Pelanggan: ${pelanggan}</span></div>
         <div>No.xxxx</div>
         <div class="line"></div>
