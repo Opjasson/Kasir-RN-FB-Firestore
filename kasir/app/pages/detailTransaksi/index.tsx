@@ -27,6 +27,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
     const [totalHarga, setTotalHarga] = useState<number>();
     const [createdAt, setCreatedAt] = useState<string>();
     const [pelanggan, setPelanggan] = useState<string>();
+    const [kasir, setKasir] = useState<string>();
     const [bayar, setBayar] = useState<number>();
     const [imgUrl, setImgUrl] = useState<string>();
 
@@ -41,6 +42,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
         setUuid(dataJson.uuid);
         setTotalHarga(dataJson.totalHarga);
         setPelanggan(dataJson.namaPelanggan);
+        setKasir(dataJson.namaKasir);
         setBayar(dataJson.bayarPelanggan);
         setCreatedAt(dataJson.createdAt);
         setImgUrl(dataJson.buktiBayarUrl);
@@ -204,6 +206,7 @@ const DetailTransaksi: React.FC<props> = ({ route, navigation }) => {
                 <Text>No id : {id}</Text>
                 <Text>{createdAt?.split("T")[0]}</Text>
                 <Text>Nama pelanggan : {pelanggan}</Text>
+                <Text style={{display: kasir != null ? "flex" : "none"}}>Nama kasir : {kasir}</Text>
 
                 {cart.map((item, index) => (
                     <View key={index} style={styles.containerCart}>
