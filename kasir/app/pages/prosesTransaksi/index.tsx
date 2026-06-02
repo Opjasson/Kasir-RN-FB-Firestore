@@ -43,9 +43,11 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
     const username = route.params?.username;
     const userRole = route.params?.userRole;
     const isKasir = userRole === "kasir";
+    const isUser = userRole === "user";
     const [namaPelanggan, setNamaPelanggan] = useState<string>(
-        userRole === "user" ? String(username ?? "") : "",
+        isUser ? String(username ?? "") : "",
     );
+    const [alamatPelanggan, setAlamatPelanggan] = useState<string>("");
     const [namaKasir, setNamaKasir] = useState<string>(
         isKasir ? String(username ?? "") : "",
     );
@@ -155,6 +157,7 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                 totalHarga: totalHarga,
                 namaPelanggan: namaPelanggan,
                 namaKasir: isKasir ? namaKasir : null,
+                alamatPelanggan: isUser ? alamatPelanggan : null,
                 buktiBayarUrl: buktiBayarUrl ?? null,
                 userId: userId,
                 userEmail: userEmail,
@@ -226,6 +229,26 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                     keyboardType="default"
                     placeholder="Nama Pelanggan"
                 />
+
+                {isUser ? (
+                    <View>
+                        <Text>Alamat Pelanggan :</Text>
+                        <TextInput
+                            style={{
+                                borderWidth: 1,
+                                marginBottom: 5,
+                                borderRadius: 5,
+                                minHeight: 70,
+                                textAlignVertical: "top",
+                            }}
+                            value={alamatPelanggan}
+                            onChangeText={(text) => setAlamatPelanggan(text)}
+                            keyboardType="default"
+                            multiline
+                            placeholder="Masukan alamat pelanggan"
+                        />
+                    </View>
+                ) : null}
 
                 {isKasir ? (
                     <View>
