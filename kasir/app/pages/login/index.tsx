@@ -111,9 +111,11 @@ const Login: React.FC<props> = ({ navigation }) => {
                             borderWidth: 1,
                             marginBottom: 5,
                             borderRadius: 5,
+                            color: "black"
                         }}
                         keyboardType="email-address"
                         placeholder="Masukan email anda"
+                        placeholderTextColor={"black"}
                         onChangeText={(text) => setEmail(text)}
                     />
 
@@ -123,10 +125,12 @@ const Login: React.FC<props> = ({ navigation }) => {
                             borderWidth: 1,
                             marginBottom: 5,
                             borderRadius: 5,
+                            color: "black"
                         }}
                         keyboardType="default"
                         secureTextEntry
                         placeholder="Masukan password anda"
+                        placeholderTextColor={"black"}
                         onChangeText={(text) => setPassword(text)}
                     />
 
