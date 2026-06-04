@@ -56,9 +56,11 @@ const Ubahbarang: React.FC<props> = ({ navigation, route }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     keyboardType="default"
                     placeholder="Nama barang"
+                    placeholderTextColor={"black"}
                     onChangeText={(text) => setNama(text)}
                     value={nama}
                 />
@@ -69,9 +71,11 @@ const Ubahbarang: React.FC<props> = ({ navigation, route }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     keyboardType="numeric"
                     placeholder="Rp."
+                    placeholderTextColor={"black"}
                     value={String(harga_jual)}
                     onChangeText={(text) => setharga_jual(Number(text))}
                 />
@@ -82,9 +86,11 @@ const Ubahbarang: React.FC<props> = ({ navigation, route }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     keyboardType="numeric"
                     placeholder="Rp."
+                    placeholderTextColor={"black"}
                     value={String(harga_beli)}
                     onChangeText={(text) => setharga_beli(Number(text))}
                 />
@@ -95,8 +101,10 @@ const Ubahbarang: React.FC<props> = ({ navigation, route }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     placeholder="/Pcs"
+                    placeholderTextColor={"black"}
                     keyboardType="numeric"
                     onChangeText={(text) => setStok(text)}
                     value={stok + ""}

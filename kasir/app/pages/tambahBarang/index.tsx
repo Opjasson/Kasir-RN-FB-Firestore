@@ -49,9 +49,11 @@ const TambahBarang: React.FC<props> = ({ navigation }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     keyboardType="default"
                     placeholder="Nama barang"
+                    placeholderTextColor={"black"}
                     onChangeText={(text) => setNama(text.toLowerCase())}
                 />
 
@@ -61,9 +63,11 @@ const TambahBarang: React.FC<props> = ({ navigation }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     keyboardType="numeric"
                     placeholder="Rp."
+                    placeholderTextColor={"black"}
                     onChangeText={(text) => setharga_jual(Number(text))}
                 />
 
@@ -73,9 +77,11 @@ const TambahBarang: React.FC<props> = ({ navigation }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     keyboardType="numeric"
                     placeholder="Rp."
+                    placeholderTextColor={"black"}
                     onChangeText={(text) => setharga_beli(Number(text))}
                 />
 
@@ -85,8 +91,10 @@ const TambahBarang: React.FC<props> = ({ navigation }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     placeholder="/Pcs"
+                    placeholderTextColor={"black"}
                     keyboardType="numeric"
                     onChangeText={(text) => setStok(Number(text))}
                 />

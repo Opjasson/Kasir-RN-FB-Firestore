@@ -223,11 +223,13 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     value={namaPelanggan}
                     onChangeText={(text) => setNamaPelanggan(text)}
                     keyboardType="default"
                     placeholder="Nama Pelanggan"
+                    placeholderTextColor={"black"}
                 />
 
                 {isUser ? (
@@ -240,12 +242,14 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                                 borderRadius: 5,
                                 minHeight: 70,
                                 textAlignVertical: "top",
+                                color: "black",
                             }}
                             value={alamatPelanggan}
                             onChangeText={(text) => setAlamatPelanggan(text)}
                             keyboardType="default"
                             multiline
                             placeholder="Masukan alamat pelanggan"
+                            placeholderTextColor={"black"}
                         />
                     </View>
                 ) : null}
@@ -258,11 +262,13 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                                 borderWidth: 1,
                                 marginBottom: 5,
                                 borderRadius: 5,
+                                color: "black",
                             }}
                             value={namaKasir}
                             onChangeText={(text) => setNamaKasir(text)}
                             keyboardType="default"
                             placeholder="Nama Kasir"
+                            placeholderTextColor={"black"}
                         />
                     </View>
                 ) : null}
@@ -272,13 +278,17 @@ const ProsesTransaksi: React.FC<props> = ({ navigation, route }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black",
                     }}
                     onChangeText={(text) => setBayar(Number(text))}
                     keyboardType="numeric"
                     placeholder="Bayar"
+                    placeholderTextColor={"black"}
                 />
 
-                <Text style={styles.textLabel}>Metode Pembayaran Transfer :</Text>
+                <Text style={styles.textLabel}>
+                    Metode Pembayaran Transfer :
+                </Text>
                 <Text style={{ backgroundColor: "#96e386" }}>
                     DANA {"(+62 857-4117-7350) Ulin Sintia"}
                 </Text>
