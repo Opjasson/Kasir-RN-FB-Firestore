@@ -77,8 +77,10 @@ const Register: React.FC<props> = ({ navigation }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black"
                     }}
                     keyboardType="default"
+                    placeholderTextColor={"black"}
                     placeholder="Masukan username anda"
                     onChangeText={(text) => setUsername(text)}
                 />
@@ -89,9 +91,11 @@ const Register: React.FC<props> = ({ navigation }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black"
                     }}
                     keyboardType="email-address"
                     placeholder="Masukan email anda"
+                    placeholderTextColor={"black"}
                     onChangeText={(text) => setEmail(text)}
                 />
 
@@ -101,9 +105,11 @@ const Register: React.FC<props> = ({ navigation }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black"
                     }}
                     keyboardType="default"
                     placeholder="Masukan password anda"
+                    placeholderTextColor={"black"}
                     secureTextEntry
                     onChangeText={(text) => setPassword(text)}
                 />
@@ -114,9 +120,11 @@ const Register: React.FC<props> = ({ navigation }) => {
                         borderWidth: 1,
                         marginBottom: 5,
                         borderRadius: 5,
+                        color: "black"
                     }}
                     keyboardType="default"
                     placeholder="Masukan ulang password anda"
+                    placeholderTextColor={"black"}
                     secureTextEntry
                     onChangeText={(text) => setConfPassword(text)}
                 />
